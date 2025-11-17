@@ -1,2 +1,53 @@
 // For information on how to create your own theme, please refer to:
 // https://ionicframework.com/docs/theming/
+
+:root {
+  /* ------- Background & Text ------- */
+  --ion-background-color: #eaf0fa;
+  --ion-background-color-rgb: 250, 250, 250;
+
+  --ion-text-color: #1F1F1F;
+  --ion-text-color-rgb: 31, 31, 31;
+
+  /* ------- Backdrop ------- */
+  --ion-backdrop-color: #000000;
+  --ion-backdrop-opacity: 0.32;
+
+  /* ------- Overlays (Modals, Alerts...) ------- */
+  --ion-overlay-background-color: #FFFFFF;
+
+  /* ------- Borders & Shadows ------- */
+  --ion-border-color: #E2E2E2;
+  --ion-box-shadow-color: rgba(45, 68, 112, 0.75);
+
+  /* ------- Tab Bar ------- */
+  --ion-tab-bar-background: #FFFFFF;
+  --ion-tab-bar-background-focused: #F0F0F0;
+
+  --ion-tab-bar-border-color: #E2E2E2;
+
+  --ion-tab-bar-color: #555555;
+  --ion-tab-bar-color-selected: #4A90E2;
+
+  /* ------- Toolbar (Header) ------- */
+  --ion-toolbar-background: #FFFFFF;
+  --ion-toolbar-border-color: #E2E2E2;
+
+  --ion-toolbar-color: #1F1F1F;
+
+  --ion-toolbar-segment-color: #555555;
+  --ion-toolbar-segment-color-checked: #FFFFFF;
+
+  --ion-toolbar-segment-background: #E8F1FB;
+  --ion-toolbar-segment-background-checked: #4A90E2;
+
+  --ion-toolbar-segment-indicator-color: #4A90E2;
+
+  /* ------- Items (ion-item) ------- */
+  --ion-item-background: #FFFFFF;
+  --ion-item-border-color: #E2E2E2;
+  --ion-item-color: #1F1F1F;
+
+  /* ------- Placeholder ------- */
+  --ion-placeholder-color: #9A9A9A;
+}
