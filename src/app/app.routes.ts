@@ -10,4 +10,8 @@ export const routes: Routes = [
     path: 'recipe-list',
     loadComponent: () => import('./views/recipe-list/recipe-list.page').then( m => m.RecipeListPage)
   },
+  {
+    path: 'recipe-details',
+    loadComponent: () => import('./views/recipe-details/recipe-details.page').then( m => m.RecipeDetailsPage)
+  },
 ];
