@@ -1,5 +1,5 @@
-import { Recipe } from "../data/recipe";
+import { Recipe } from '../data/recipe';
 
 export abstract class RecipeRepository {
-    public abstract recipeList : Recipe[];
+  public abstract recipeList: Recipe[];
 }
