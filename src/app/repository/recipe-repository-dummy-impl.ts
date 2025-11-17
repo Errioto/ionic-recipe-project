@@ -1,6 +1,6 @@
-import { Injectable } from '@angular/core';
-import { RecipeRepository } from './recipe-repository';
-import { Recipe } from '../data/recipe';
+import {Injectable} from '@angular/core';
+import {RecipeRepository} from './recipe-repository';
+import {Recipe} from '../data/recipe';
 
 @Injectable({
   providedIn: 'root',
@@ -22,6 +22,7 @@ export class RecipeRepositoryDummyImpl extends RecipeRepository {
       ],
       directions:
         'Mélanger le sucre, le beurre fondu et les œufs. Ajouter la farine, la levure puis le lait. Verser dans un moule et cuire 30 minutes à 180°C.',
+      imagePath: 'assets/recipe-img/simple-cake.jpg',
     },
     {
       name: 'Chocolate Cake',
@@ -38,6 +39,7 @@ export class RecipeRepositoryDummyImpl extends RecipeRepository {
       ],
       directions:
         'Faire fondre le chocolat et le beurre. Ajouter le sucre puis les œufs. Incorporer la farine et la levure. Verser dans un moule et cuire 25 minutes à 180°C.',
+      imagePath: 'assets/recipe-img/chocolate-cake.jpg',
     },
     {
       name: 'Clafoutis',
@@ -55,6 +57,7 @@ export class RecipeRepositoryDummyImpl extends RecipeRepository {
       ],
       directions:
         'Éplucher et couper les poires. Mélanger les œufs, le sucre, la farine, la crème et le lait. Disposer les poires dans un plat beurré, verser la pâte et cuire 25 minutes à 180°C.',
+      imagePath: 'assets/recipe-img/clafoutis.jpg',
     },
     {
       name: 'Banana Bread',
@@ -72,6 +75,7 @@ export class RecipeRepositoryDummyImpl extends RecipeRepository {
       ],
       directions:
         'Écraser les bananes. Mélanger avec le sucre, les œufs et le beurre fondu. Ajouter la farine, la levure et le sel. Verser dans un moule et cuire 50 minutes à 180°C.',
+      imagePath: 'assets/recipe-img/banana-bread.jpg',
     },
     {
       name: 'Muffins aux Myrtilles',
@@ -89,6 +93,7 @@ export class RecipeRepositoryDummyImpl extends RecipeRepository {
       ],
       directions:
         'Mélanger farine, sucre et levure. Ajouter œufs, yaourt et beurre. Incorporer les myrtilles délicatement. Verser en moules et cuire 20 minutes à 180°C.',
+      imagePath: 'assets/recipe-img/muffins-aux-myrtilles.jpg',
     },
     {
       name: 'Quiche Lorraine',
@@ -106,6 +111,7 @@ export class RecipeRepositoryDummyImpl extends RecipeRepository {
       ],
       directions:
         'Précuire la pâte 10 min. Faire revenir les lardons. Mélanger œufs, lait, crème et gruyère. Ajouter les lardons, verser sur la pâte et cuire 35 min à 180°C.',
+      imagePath: 'assets/recipe-img/quiche-lorraine.jpg',
     },
     {
       name: 'Pancakes',
@@ -122,6 +128,7 @@ export class RecipeRepositoryDummyImpl extends RecipeRepository {
       ],
       directions:
         "Mélanger farine, sucre et levure. Ajouter œufs, lait et beurre fondu. Cuire de petites louches de pâte à feu moyen jusqu'à dorure.",
+      imagePath: 'assets/recipe-img/pancakes.jpg',
     },
     {
       name: 'Crêpes',
@@ -137,6 +144,7 @@ export class RecipeRepositoryDummyImpl extends RecipeRepository {
       ],
       directions:
         "Mélanger farine et sel. Ajouter les œufs puis le lait progressivement. Terminer par l'huile. Cuire chaque crêpe dans une poêle chaude légèrement beurée.",
+      imagePath: 'assets/recipe-img/crepes.jpg',
     },
   ];
 }
