@@ -1,0 +1,128 @@
+ion-content {
+    background-color: var(--ion-text-color);
+}
+
+ion-header {
+    display: flex;
+    justify-content: center;
+    box-shadow: none;
+    margin-top: 1vh;
+    padding: 0;
+}
+
+/* -------- Cacher la barre en défilant -------- */
+ion-header {
+    transition: transform 200ms ease-in-out;
+    will-change: transform;
+    z-index: 20;
+}
+
+/* cache le header vers le haut */
+ion-header.header-hidden {
+    transform: translateY(-120%);
+}
+
+
+ion-content {
+    --offset-top: 56px;
+    padding-top: var(--offset-top);
+}
+
+/* --------------------------------------- */
+
+
+ion-toolbar {
+    border-radius: 10px;
+    width: 90%;
+    display: flex;
+    justify-content: center;
+}
+
+ion-title {
+    font-size: 24px;
+    font-weight: revert;
+    justify-self: center;
+}
+
+/* -------- Card -------- */
+.recipe-card {
+    border-radius: 16px;
+    background: var(--ion-item-background);
+    box-shadow: 0 3px 12px rgba(var(--ion-box-shadow-color));
+    transition: all 0.2s;
+}
+
+/* -------- Image -------- */
+
+.ion-text-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 20vh;
+    flex-shrink: 0;
+}
+
+.recipe-image {
+    width: 100%;
+    height: 30vh;
+    object-fit: cover;
+    border-radius: 10px 10px 0 0;
+
+    -webkit-mask-image: -webkit-linear-gradient(to bottom,
+        rgba(0,0,0,1) 75%,
+        rgba(0,0,0,0) 100%
+    );
+    mask-image: linear-gradient(to bottom,
+        rgba(0,0,0,1) 75%,
+        rgba(0,0,0,0) 100%
+    );
+
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+
+    z-index: 3;
+}
+.ion-padding {
+    display: flex;
+    justify-content: center;
+}
+
+.divider {
+    width: 50%;
+    height: 2px;
+    background: var(--ion-border-color);
+    border-radius: 2px;
+    align-self: center;
+}
+
+/* Serving buttons */
+ion-chip {
+    gap: 3vw;
+}
+
+.serving-btn {
+    cursor: pointer;
+    height: 5vw;
+    width: 5vw;
+    font-family: 'Titillium Web', sans-serif;
+    color: #333;
+    font-size: 20px;
+    font-weight: 900;
+    border-radius: 100%;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    background: white;
+    transition: 0.1s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.serving-btn:active {
+    transform: scale(1.25);
+    background-color: #f0f0f0;
+}
+
+.serving-btn span {
+    pointer-events: none; /* le texte ne bloque pas le clic */
+}
+

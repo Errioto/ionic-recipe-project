@@ -155,4 +155,9 @@ export class RecipeRepositoryDummyImpl extends RecipeRepository {
             imagePath: 'assets/recipe-img/crepes.jpg',
         },
     ];
+
+    // Méthode de recherche du cours
+    public getRecipeByName(name: string): Recipe | undefined {
+        return this.recipeList.find(recipe => recipe.name === name);
+    }
 }

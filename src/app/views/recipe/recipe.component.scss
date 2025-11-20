@@ -36,6 +36,7 @@ img {
     height: 100%;
     object-fit: cover;
     border-radius: 10px;
+    z-index: 3;
 }
 
 .img-blur {
@@ -44,13 +45,12 @@ img {
     left: 0;
     width: 50%;
     height: 50%;
-
     object-fit: cover;
     filter: blur(30px) brightness(2);
     opacity: 0.5;
 
     transform: scale(1.6);
-    z-index: -1;
+    z-index: 0;
 }
 
 /* -------- Séparateur vertical -------- */
@@ -67,6 +67,7 @@ img {
     flex-direction: column;
     justify-content: center;
     gap: 2px;
+    z-index: 2;
 }
 
 .recipe-name {

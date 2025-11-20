@@ -1,8 +1,9 @@
 import {Component, Input, OnInit} from '@angular/core';
 import {
-    IonCard, IonCol, IonRow,
+    IonCard
 } from '@ionic/angular/standalone';
 import {Recipe} from 'src/app/data/recipe';
+import {RouterLink} from "@angular/router";
 
 @Component({
     selector: 'app-recipe',
@@ -11,6 +12,7 @@ import {Recipe} from 'src/app/data/recipe';
     standalone: true,
     imports: [
         IonCard,
+        RouterLink,
     ],
 })
 export class RecipeComponent implements OnInit {
