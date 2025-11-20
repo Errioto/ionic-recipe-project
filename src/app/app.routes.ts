@@ -1,17 +1,17 @@
-import { Routes } from '@angular/router';
+import {Routes} from '@angular/router';
 
 export const routes: Routes = [
-  {
-    path: '',
-    redirectTo: 'recipe-list',
-    pathMatch: 'full',
-  },
-  {
-    path: 'recipe-list',
-    loadComponent: () => import('./views/recipe-list/recipe-list.page').then( m => m.RecipeListPage)
-  },
-  {
-    path: 'recipe-details',
-    loadComponent: () => import('./views/recipe-details/recipe-details.page').then( m => m.RecipeDetailsPage)
-  },
+    {
+        path: '',
+        redirectTo: 'recipe-list',
+        pathMatch: 'full',
+    },
+    {
+        path: 'recipe-list',
+        loadComponent: () => import('./views/recipe-list/recipe-list.page').then(m => m.RecipeListPage)
+    },
+    {
+        path: 'recipe-details',
+        loadComponent: () => import('./views/recipe-details/recipe-details.page').then(m => m.RecipeDetailsPage)
+    },
 ];

@@ -1,21 +1,21 @@
 <ion-card class="recipe-card">
-  <div class="card-content">
+    <div class="card-content">
 
-    <!-- Image -->
-    <div class="img-container">
-      <img [src]="recipe.imagePath" alt="picture of {{ recipe.name }}">
-      <img class="img-blur" [src]="recipe.imagePath" alt="" />
+        <!-- Image -->
+        <div class="img-container">
+            <img [src]="recipe.imagePath" alt="picture of {{ recipe.name }}">
+            <img class="img-blur" [src]="recipe.imagePath" alt=""/>
+        </div>
+
+        <!-- Séparateur -->
+        <div class="divider"></div>
+
+        <!-- Texte -->
+        <div class="text-container">
+            <h2 class="recipe-name">{{ recipe.name }}</h2>
+            <p class="recipe-info">Prep: {{ recipe.prep_time }} mins</p>
+            <p class="recipe-info">Cook: {{ recipe.cook_time }} mins</p>
+        </div>
+
     </div>
-
-    <!-- Séparateur -->
-    <div class="divider"></div>
-
-    <!-- Texte -->
-    <div class="text-container">
-      <h2 class="recipe-name">{{ recipe.name }}</h2>
-      <p class="recipe-info">Prep: {{ recipe.prep_time }} mins</p>
-      <p class="recipe-info">Cook: {{ recipe.cook_time }} mins</p>
-    </div>
-
-  </div>
 </ion-card>

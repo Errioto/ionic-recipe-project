@@ -1,27 +1,25 @@
 import {Component, Input, OnInit} from '@angular/core';
 import {
-  IonCard, IonCol, IonRow,
+    IonCard, IonCol, IonRow,
 } from '@ionic/angular/standalone';
 import {Recipe} from 'src/app/data/recipe';
 
 @Component({
-  selector: 'app-recipe',
-  templateUrl: './recipe.component.html',
-  styleUrls: ['./recipe.component.scss'],
-  standalone: true,
-  imports: [
-    IonCard,
-    IonRow,
-    IonCol,
-  ],
+    selector: 'app-recipe',
+    templateUrl: './recipe.component.html',
+    styleUrls: ['./recipe.component.scss'],
+    standalone: true,
+    imports: [
+        IonCard,
+    ],
 })
 export class RecipeComponent implements OnInit {
-  @Input() recipe!: Recipe;
+    @Input() recipe!: Recipe;
 
-  constructor() {
-  }
+    constructor() {
+    }
 
-  ngOnInit() {
-    console.log(this.recipe);
-  }
+    ngOnInit() {
+        console.log(this.recipe);
+    }
 }

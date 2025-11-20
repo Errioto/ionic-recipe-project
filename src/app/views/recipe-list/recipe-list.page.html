@@ -1,13 +1,13 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>recipe-list</ion-title>
-  </ion-toolbar>
+<ion-header [translucent]="true" id="header" [class.header-hidden]="hideHeader">
+    <ion-toolbar>
+        <ion-title>Recipes List</ion-title>
+    </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true" class="ion-padding">
-  <ion-grid>
-    @for (item of recipes; track item.name) {
-      <app-recipe [recipe]="item"></app-recipe>
-    }
-  </ion-grid>
+<ion-content [fullscreen]="true" class="ion-padding" (ionScroll)="onScroll($event)" [scrollEvents]="true">
+    <ion-grid>
+        @for (item of recipes; track item.name) {
+            <app-recipe [recipe]="item"></app-recipe>
+        }
+    </ion-grid>
 </ion-content>
