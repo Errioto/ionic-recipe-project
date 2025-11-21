@@ -14,7 +14,7 @@ import {RecipeRepository} from "../../repository/recipe-repository";
 import {Recipe} from "../../data/recipe";
 
 /* Import très long et relou des icônes de Ionic*/
-import { add, remove, options, time, timer } from 'ionicons/icons';
+import { add, remove, options, time, timer, basket, receipt } from 'ionicons/icons';
 import {addIcons} from "ionicons";
 
 @Component({
@@ -32,7 +32,7 @@ export class RecipeDetailsPage implements OnInit {
     // Il est préférable d'utiliser la méthode inject() mais ce n'est pas ce que le cours demande...
     // eslint-disable-next-line @angular-eslint/prefer-inject
     constructor(private recipeRepository: RecipeRepository, private route: ActivatedRoute) {
-        addIcons({ add, remove, options, time, timer });
+        addIcons({ add, remove, options, time, timer, basket, receipt});
     }
 
     ngOnInit() {

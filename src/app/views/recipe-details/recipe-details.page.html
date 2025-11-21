@@ -23,13 +23,10 @@
                 <ion-icon class="ion-padding-end" size="small" color="success" name="timer" ></ion-icon>
                 <div class="time-line">Cook time: {{ recipe?.cook_time }} min.</div>
             </ion-row>
-
-
-
         </ion-row>
 
         <ion-row>
-            <ion-col class="ion-justify-content-start">
+            <ion-col>
                 <ion-chip>
                     <div id="decrease" class="serving-btn flex-center">
                         <ion-icon name="add"></ion-icon>
@@ -55,11 +52,19 @@
 
         <ion-row>
             <ion-col>
-                @for (curr_ingredient of recipe?.ingredients; track curr_ingredient.name) {
-                    <ion-row class="ion-justify-content-start">
-                        <span>{{curr_ingredient.name}} : {{curr_ingredient.quantity}}{{curr_ingredient.unit}}</span>
-                    </ion-row>
-                }
+                <ion-row class="ion-justify-content-start ion-align-items-center ingredients-title-row ingredient-item">
+                    <ion-icon name="basket" size="small" class="ion-padding-horizontal"></ion-icon>
+                    <ion-label class="ingredients-header">Ingredients</ion-label>
+                </ion-row>
+
+                <div class="ingredients-section">
+                    @for (curr_ingredient of recipe?.ingredients; track curr_ingredient.name) {
+                        <div class="ingredient-item">
+                            <span class="ingredient-name">{{ curr_ingredient.name }}</span>
+                            <span class="ingredient-qty">{{ curr_ingredient.quantity }}{{ curr_ingredient.unit }}</span>
+                        </div>
+                    }
+                </div>
             </ion-col>
         </ion-row>
 
@@ -68,6 +73,21 @@
                 <div class="divider"></div>
             </ion-col>
         </ion-row>
+
+        <ion-row id="directions-section">
+            <ion-col>
+
+                <ion-row class="ion-justify-content-start ion-align-items-center ingredients-title-row ingredient-item">
+                    <ion-icon name="receipt" size="small" class="ion-padding-horizontal"></ion-icon>
+                    <ion-label class="ingredients-header">Directions</ion-label>
+                </ion-row>
+
+                <div class="directions-box">
+                    <span>{{ recipe?.directions }}</span>
+                </div>
+            </ion-col>
+        </ion-row>
+
 
 
 
