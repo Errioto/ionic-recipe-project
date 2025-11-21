@@ -12,6 +12,22 @@
 <ion-content [fullscreen]="true" class="ion-padding" (ionScroll)="onScroll($event)" [scrollEvents]="true">
     <ion-card class="recipe-card">
         <img [src]="recipe?.imagePath" alt="picture of {{ recipe?.name }}" class="recipe-image"/>
+
+        <ion-row class="time-chip">
+            <ion-row>
+                <ion-icon class="ion-padding-end" size="small" color="success" name="time"></ion-icon>
+                <div class="time-line">Prep time: {{ recipe?.prep_time }} min.</div>
+            </ion-row>
+
+            <ion-row>
+                <ion-icon class="ion-padding-end" size="small" color="success" name="timer" ></ion-icon>
+                <div class="time-line">Cook time: {{ recipe?.cook_time }} min.</div>
+            </ion-row>
+
+
+
+        </ion-row>
+
         <ion-row>
             <ion-col class="ion-justify-content-start">
                 <ion-chip>
@@ -28,10 +44,34 @@
                     <ion-icon name="options"></ion-icon>
                     <ion-label>Edit Recipe</ion-label>
                 </ion-chip>
-
             </ion-col>
-
         </ion-row>
+
+        <ion-row>
+            <ion-col>
+                <div class="divider"></div>
+            </ion-col>
+        </ion-row>
+
+        <ion-row>
+            <ion-col>
+                @for (curr_ingredient of recipe?.ingredients; track curr_ingredient.name) {
+                    <ion-row class="ion-justify-content-start">
+                        <span>{{curr_ingredient.name}} : {{curr_ingredient.quantity}}{{curr_ingredient.unit}}</span>
+                    </ion-row>
+                }
+            </ion-col>
+        </ion-row>
+
+        <ion-row>
+            <ion-col>
+                <div class="divider"></div>
+            </ion-col>
+        </ion-row>
+
+
+
+
     </ion-card>
 
 </ion-content>

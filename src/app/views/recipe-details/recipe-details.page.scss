@@ -88,16 +88,17 @@ ion-title {
 }
 
 .divider {
-    width: 50%;
+    width: 95%;
     height: 2px;
     background: var(--ion-border-color);
     border-radius: 2px;
-    align-self: center;
+    justify-self: center;
 }
 
 /* Serving buttons */
 ion-chip {
     gap: 3vw;
+    height: 35px;
 }
 
 .serving-btn {
@@ -125,4 +126,37 @@ ion-chip {
 .serving-btn span {
     pointer-events: none; /* le texte ne bloque pas le clic */
 }
+
+/* Prep time and cook time capsule*/
+/* Capsule prep/cook */
+.time-chip {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(6px);
+
+    padding: 6px 12px;
+    border-radius: 10px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+
+
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ion-text-color);
+
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+
+    z-index: 10;
+}
+
+.time-line {
+    white-space: nowrap;
+}
+
 
