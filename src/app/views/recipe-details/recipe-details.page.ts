@@ -9,7 +9,7 @@ import {
     IonTitle,
     IonToolbar
 } from '@ionic/angular/standalone';
-import {ActivatedRoute} from '@angular/router';
+import {ActivatedRoute, RouterLink} from '@angular/router';
 import {RecipeRepository} from "../../repository/recipe-repository";
 import {Recipe} from "../../data/recipe";
 
@@ -23,7 +23,7 @@ import {Ingredient} from "../../data/ingredient";
     templateUrl: './recipe-details.page.html',
     styleUrls: ['./recipe-details.page.scss'],
     standalone: true,
-    imports: [IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule, IonButtons, IonBackButton, IonRow, IonCol, IonCard, IonIcon, IonChip, IonLabel]
+    imports: [IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule, IonButtons, IonBackButton, IonRow, IonCol, IonCard, IonIcon, IonChip, IonLabel, RouterLink]
 })
 export class RecipeDetailsPage implements OnInit {
 

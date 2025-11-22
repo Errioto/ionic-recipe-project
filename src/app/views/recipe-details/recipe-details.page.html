@@ -37,7 +37,7 @@
                     </div>
                 </ion-chip>
 
-                <ion-chip>
+                <ion-chip [routerLink]="['/recipe-edit', recipe?.name]">
                     <ion-icon name="options"></ion-icon>
                     <ion-label>Edit Recipe</ion-label>
                 </ion-chip>
