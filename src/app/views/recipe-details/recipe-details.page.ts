@@ -16,6 +16,7 @@ import {Recipe} from "../../data/recipe";
 /* Import très long et relou des icônes de Ionic*/
 import { add, remove, options, time, timer, basket, receipt } from 'ionicons/icons';
 import {addIcons} from "ionicons";
+import {Ingredient} from "../../data/ingredient";
 
 @Component({
     selector: 'app-recipe-details',
@@ -27,6 +28,7 @@ import {addIcons} from "ionicons";
 export class RecipeDetailsPage implements OnInit {
 
     recipe : Recipe|undefined = undefined;
+    initialServingNumber : number = 1;
 
     // Injection par constructeur.
     // Il est préférable d'utiliser la méthode inject() mais ce n'est pas ce que le cours demande...
@@ -40,6 +42,10 @@ export class RecipeDetailsPage implements OnInit {
         const name = this.route.snapshot.paramMap.get('name');
         if (name != null) {
             this.recipe = this.recipeRepository.getRecipeByName(name);
+
+            if (this.recipe) {
+                this.initialServingNumber = this.recipe.serving;
+            }
         }
     }
 
@@ -52,5 +58,22 @@ export class RecipeDetailsPage implements OnInit {
         this.hideHeader = scrollTop > this.lastScrollTop && scrollTop > 50;
         this.lastScrollTop = scrollTop;
     }
+
+    onSub() {
+        if (this.recipe && this.recipe.serving > 1) this.recipe.serving--;
+    }
+
+    onAdd() {
+        if (this.recipe) this.recipe.serving++;
+    }
+
+    getProportion(ingredient: Ingredient): number | undefined {
+        if (!this.recipe || ingredient.quantity == null) {
+            return ingredient.quantity;
+        }
+
+        return Math.ceil(ingredient.quantity * (this.recipe.serving / this.initialServingNumber));
+    }
+
 
 }
