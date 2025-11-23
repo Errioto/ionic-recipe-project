@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IonContent, IonHeader, IonTitle, IonToolbar } from '@ionic/angular/standalone';
+import {IonBackButton, IonButtons, IonContent, IonHeader, IonTitle, IonToolbar} from '@ionic/angular/standalone';
 import {RecipeRepository} from "../../repository/recipe-repository";
 import {ActivatedRoute} from "@angular/router";
 import {Recipe} from "../../data/recipe";
@@ -11,7 +11,7 @@ import {Recipe} from "../../data/recipe";
   templateUrl: './recipe-edit.page.html',
   styleUrls: ['./recipe-edit.page.scss'],
   standalone: true,
-  imports: [IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule]
+    imports: [IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule, IonBackButton, IonButtons]
 })
 export class RecipeEditPage implements OnInit {
 
@@ -27,5 +27,15 @@ export class RecipeEditPage implements OnInit {
           this.recipe = this.recipeRepository.getRecipeByName(name);
       }
   }
+
+    // Cacher la barre de navigation lors du défilement
+    hideHeader = false;
+    private lastScrollTop = 0;
+
+    onScroll(event: any) {
+        const scrollTop = event.detail?.scrollTop ?? 0;
+        this.hideHeader = scrollTop > this.lastScrollTop && scrollTop > 50;
+        this.lastScrollTop = scrollTop;
+    }
 
 }

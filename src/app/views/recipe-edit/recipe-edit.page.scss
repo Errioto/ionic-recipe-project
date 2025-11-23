@@ -1,0 +1,45 @@
+ion-content {
+    background-color: var(--ion-text-color);
+}
+
+ion-header {
+    display: flex;
+    justify-content: center;
+    box-shadow: none;
+    margin-top: 1vh;
+    padding: 0;
+}
+
+/* -------- Cacher la barre en défilant -------- */
+ion-header {
+    transition: transform 200ms ease-in-out;
+    will-change: transform;
+    z-index: 20;
+}
+
+/* cache le header vers le haut */
+ion-header.header-hidden {
+    transform: translateY(-120%);
+}
+
+
+ion-content {
+    --offset-top: 56px;
+    padding-top: var(--offset-top);
+}
+
+/* --------------------------------------- */
+
+
+ion-toolbar {
+    border-radius: 10px;
+    width: 90%;
+    display: flex;
+    justify-content: center;
+}
+
+ion-title {
+    font-size: 24px;
+    font-weight: revert;
+    justify-self: center;
+}
