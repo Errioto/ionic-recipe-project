@@ -21,7 +21,10 @@ export class RecipeRepositoryDummyImpl extends RecipeRepository {
                 {name: 'Lait', quantity: 12.5, unit: 'cl'},
             ],
             directions:
-                'Mélanger le sucre, le beurre fondu et les œufs. Ajouter la farine, la levure puis le lait. Verser dans un moule et cuire 30 minutes à 180°C.',
+                'Mélanger le sucre, le beurre fondu et les œufs. ' +
+                'Ajouter la farine, la levure puis le lait. ' +
+                'Bien mélanger jusqu\'à obtenir une pâte homogène. ' +
+                'Verser dans un moule et cuire 30 minutes à 180°C.',
             imagePath: 'assets/recipe-img/simple-cake.jpg',
         },
 
@@ -39,7 +42,10 @@ export class RecipeRepositoryDummyImpl extends RecipeRepository {
                 {name: 'Levure', quantity: 5, unit: 'g'},
             ],
             directions:
-                'Faire fondre le chocolat et le beurre. Ajouter le sucre puis les œufs. Incorporer la farine et la levure. Verser dans un moule et cuire 25 minutes à 180°C.',
+                'Faire fondre le chocolat et le beurre. ' +
+                'Ajouter le sucre puis les œufs. ' +
+                'Incorporer la farine et la levure. ' +
+                'Verser dans un moule et cuire 25 minutes à 180°C.',
             imagePath: 'assets/recipe-img/chocolate-cake.jpg',
         },
 

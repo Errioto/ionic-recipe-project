@@ -96,7 +96,7 @@ ion-title {
 }
 
 /* Serving buttons */
-ion-chip {
+.serving-btn-container {
     gap: 3vw;
     height: 35px;
 }
@@ -129,7 +129,7 @@ ion-chip {
 
 /* Prep time and cook time capsule*/
 /* Capsule prep/cook */
-.time-chip {
+.time-chip-right {
     position: absolute;
     top: 12px;
     right: 12px;
@@ -138,7 +138,7 @@ ion-chip {
     backdrop-filter: blur(6px);
 
     padding: 6px 12px;
-    border-radius: 10px;
+    border-radius: 8px;
 
     display: flex;
     flex-direction: column;
@@ -153,6 +153,43 @@ ion-chip {
     box-shadow: 0 2px 6px rgba(0,0,0,0.15);
 
     z-index: 10;
+}
+
+.image-edit-btn {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 36px;
+    height: 36px;
+
+    padding: 0;
+    margin: 0;
+
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(6px);
+
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+
+    z-index: 50;
+}
+
+.decrease {
+    background-color: var(--ion-color-danger);
+}
+
+.increase {
+    background-color: var(--ion-color-success);
+}
+
+.image-edit-btn ion-icon {
+    font-size: 20px;
+    margin: 0;
 }
 
 .time-line {
@@ -227,6 +264,70 @@ ion-chip {
 
 .no-ripple {
     --ripple-color: transparent;
+}
+
+// Image popup
+.custom-popup-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 9999;
+    animation: popup-backdrop-fade 0.2s ease-out;
+}
+
+@keyframes popup-backdrop-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.custom-popup {
+    width: 100%;
+    background: var(--ion-background-color, #fff);
+    padding: 20px 18px;
+    border-radius: 10px;
+    box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.25);
+    text-align: center;
+    animation: popup-slide-up 0.25s cubic-bezier(0.15, 0.85, 0.3, 1);
+    margin: 2vw;
+}
+
+@keyframes popup-slide-up {
+    from {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0%);
+        opacity: 1;
+    }
+}
+
+.popup-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 8px 0;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: none;
+    background: var(--ion-color-success);
+    color: white;
+    font-size: 15px;
+    font-weight: 500;
+    transition: background 0.15s ease;
+}
+
+.popup-btn.cancel {
+    background: var(--ion-color-medium);
+}
+
+.popup-btn ion-icon {
+    font-size: 19px;
 }
 
 

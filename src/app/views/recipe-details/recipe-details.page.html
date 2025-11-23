@@ -11,29 +11,34 @@
 
 <ion-content [fullscreen]="true" class="ion-padding" (ionScroll)="onScroll($event)" [scrollEvents]="true">
     <ion-card class="recipe-card">
+
         <img [src]="recipe?.imagePath" alt="picture of {{ recipe?.name }}" class="recipe-image"/>
 
-        <ion-row class="time-chip">
+        <ion-row class="time-chip-right">
             <ion-row>
-                <ion-icon class="ion-padding-end" size="small" color="success" name="time"></ion-icon>
-                <div class="time-line">Prep time: {{ recipe?.prep_time }} min.</div>
+                <ion-icon class="ion-padding-end" size="small" color="medium" name="time"></ion-icon>
+                <div class="time-line">Prep : {{ recipe?.prep_time }} min.</div>
             </ion-row>
 
             <ion-row>
-                <ion-icon class="ion-padding-end" size="small" color="success" name="timer" ></ion-icon>
-                <div class="time-line">Cook time: {{ recipe?.cook_time }} min.</div>
+                <ion-icon class="ion-padding-end" size="small" color="medium" name="timer" ></ion-icon>
+                <div class="time-line">Cook : {{ recipe?.cook_time }} min.</div>
             </ion-row>
         </ion-row>
 
+        <ion-chip class="image-edit-btn" (click)="openImagePopup()" color="success">
+            <ion-icon name="image"></ion-icon>
+        </ion-chip>
+
         <ion-row>
             <ion-col>
-                <ion-chip class="no-ripple">
-                    <div id="decrease" class="serving-btn flex-center" (click)="onSub()">
-                        <ion-icon name="remove"></ion-icon>
+                <ion-chip class="serving-btn-container">
+                    <div id="decrease" class="serving-btn decrease flex-center" (click)="onSub()">
+                        <ion-icon name="remove" color="light"></ion-icon>
                     </div>
-                    <ion-label>Servings : {{ recipe?.serving }}</ion-label>
-                    <div id="increase" class="serving-btn flex-center" (click)="onAdd()">
-                        <ion-icon name="add"></ion-icon>
+                    <ion-label>Servings : {{ formattedServing }}</ion-label>
+                    <div id="increase" class="serving-btn increase flex-center" (click)="onAdd()">
+                        <ion-icon name="add" color="light"></ion-icon>
                     </div>
                 </ion-chip>
 
@@ -88,10 +93,29 @@
             </ion-col>
         </ion-row>
 
-
-
-
-
     </ion-card>
+
+    @if (showImagePopup) {
+        <div class="custom-popup-backdrop" (click)="closeImagePopup()">
+            <div class="custom-popup" (click)="$event.stopPropagation()">
+
+                <button class="popup-btn" (click)="pickFromCamera()">
+                    <ion-icon name="camera"></ion-icon>
+                    <span>Prendre une photo</span>
+                </button>
+
+                <button class="popup-btn" (click)="pickFromGallery()">
+                    <ion-icon name="image"></ion-icon>
+                    <span>Choisir depuis la galerie</span>
+                </button>
+
+                <button class="popup-btn cancel" (click)="closeImagePopup()">
+                    <ion-icon name="close"></ion-icon>
+                    <span>Annuler</span>
+                </button>
+
+            </div>
+        </div>
+    }
 
 </ion-content>
