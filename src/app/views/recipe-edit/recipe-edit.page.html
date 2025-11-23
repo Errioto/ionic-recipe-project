@@ -10,5 +10,21 @@
 </ion-header>
 
 <ion-content [fullscreen]="true">
+    @if (recipe) {
+        <ion-row class="ion-padding">
+            <ion-input label="Prep Time (.min)" label-placement="stacked" fill="outline" value="{{recipe?.prep_time}}"
+                       color="medium" [(ngModel)]="recipe.prep_time"></ion-input>
+        </ion-row>
+
+        <ion-row class="ion-padding">
+            <ion-input label="Cook Time (.min)" label-placement="stacked" fill="outline" [(ngModel)]="recipe.cook_time"
+                       color="medium"></ion-input>
+        </ion-row>
+
+        <ion-row class="ion-padding">
+            <ion-input label="Servings" label-placement="stacked" fill="outline" [(ngModel)]="recipe.serving"
+                       color="medium"></ion-input>
+        </ion-row>
+    }
 
 </ion-content>

@@ -1,17 +1,26 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import {IonBackButton, IonButtons, IonContent, IonHeader, IonTitle, IonToolbar} from '@ionic/angular/standalone';
+import {
+    IonBackButton,
+    IonButtons,
+    IonContent,
+    IonHeader, IonInput,
+    IonRow,
+    IonTitle,
+    IonToolbar
+} from '@ionic/angular/standalone';
 import {RecipeRepository} from "../../repository/recipe-repository";
 import {ActivatedRoute} from "@angular/router";
 import {Recipe} from "../../data/recipe";
+import {getOriginalAttributeName} from "@angular-eslint/eslint-plugin-template/dist/utils/get-original-attribute-name";
 
 @Component({
   selector: 'app-recipe-edit',
   templateUrl: './recipe-edit.page.html',
   styleUrls: ['./recipe-edit.page.scss'],
   standalone: true,
-    imports: [IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule, IonBackButton, IonButtons]
+    imports: [IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule, IonBackButton, IonButtons, IonRow, IonInput]
 })
 export class RecipeEditPage implements OnInit {
 
@@ -38,4 +47,6 @@ export class RecipeEditPage implements OnInit {
         this.lastScrollTop = scrollTop;
     }
 
+    protected readonly getOriginalAttributeName = getOriginalAttributeName;
+    protected readonly event = event;
 }
