@@ -47,7 +47,7 @@ export class RecipeListPage implements OnInit {
 
     onScroll(event: any) {
         const scrollTop = event.detail?.scrollTop ?? 0;
-        this.hideHeader = scrollTop > this.lastScrollTop && scrollTop > 50;
+        this.hideHeader = scrollTop > this.lastScrollTop && scrollTop > 10;
         this.lastScrollTop = scrollTop;
     }
 }
