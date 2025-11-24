@@ -43,3 +43,60 @@ ion-title {
     font-weight: revert;
     justify-self: center;
 }
+
+// Ingredient style
+.ingredients-title {
+    margin-top: 20px;
+}
+
+.ingredient-edit-row {
+    padding: 10px;
+    align-items: center;
+}
+
+.delete-col {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.delete-icon {
+    font-size: 22px;
+    color: var(--ion-color-danger);
+    cursor: pointer;
+}
+
+//Add ingredient button
+.add-col {
+    display: flex;
+    justify-content: center;
+    margin-top: 12px;
+}
+
+.add-ingredient-btn {
+    --background: var(--ion-color-medium);
+    --color: white;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    height: 40px;
+    padding: 0 14px;
+
+    border-radius: 20px;
+
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.add-icon {
+    color: var(--ion-color-success) !important;
+    margin-right: 6px;
+}
+
+.error-msg {
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--ion-color-danger);
+    text-align: center;
+}

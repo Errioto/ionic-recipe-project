@@ -1,18 +1,24 @@
 <ion-header [translucent]="true" id="header" [class.header-hidden]="hideHeader">
     <ion-toolbar>
         <ion-buttons slot="start">
-            <ion-back-button></ion-back-button>
+            <ion-back-button [disabled]="isAnyIngredientInvalid()"></ion-back-button>
         </ion-buttons>
+
         <ion-title>
             Edit {{ recipe?.name }}
         </ion-title>
     </ion-toolbar>
+
 </ion-header>
 
-<ion-content [fullscreen]="true">
+<ion-content [fullscreen]="true" (ionScroll)="onScroll($event)" [scrollEvents]="true">
+    @if (isAnyIngredientInvalid()) {
+        <div class="error-msg">Finish providing ingredient first !</div>
+    }
+
     @if (recipe) {
         <ion-row class="ion-padding">
-            <ion-input label="Prep Time (.min)" label-placement="stacked" fill="outline" value="{{recipe?.prep_time}}"
+            <ion-input label="Prep Time (.min)" label-placement="stacked" fill="outline" value="{{recipe.prep_time}}"
                        color="medium" [(ngModel)]="recipe.prep_time"></ion-input>
         </ion-row>
 
@@ -25,6 +31,79 @@
             <ion-input label="Servings" label-placement="stacked" fill="outline" [(ngModel)]="recipe.serving"
                        color="medium"></ion-input>
         </ion-row>
-    }
 
+        <!-- List of Ingredients -->
+            <!-- INGREDIENT LIST -->
+        <ion-row class="ion-padding ingredients-title">
+            <ion-label class="ingredients-header">Ingredients</ion-label>
+        </ion-row>
+
+        <ion-row class="ion-padding sort-row">
+            <ion-col size="12" class="sort-col">
+                <ion-checkbox
+                    [(ngModel)]="sortByName"
+                    (ionChange)="onSortChange()">
+                    Sort by name
+                </ion-checkbox>
+            </ion-col>
+        </ion-row>
+
+
+        @for (ingredient of recipe.ingredients; track ingredient.name; let i = $index) {
+            <ion-row class="ingredient-edit-row ion-padding">
+                <ion-col size="5">
+                    <ion-input
+                        label="Name"
+                        label-placement="stacked"
+                        fill="outline"
+                        required="true"
+                        [(ngModel)]="ingredient.name">
+                    </ion-input>
+                </ion-col>
+
+                <ion-col size="3">
+                    <ion-input
+                        label="Qty"
+                        type="number"
+                        label-placement="stacked"
+                        fill="outline"
+                        required="true"
+                        [(ngModel)]="ingredient.quantity">
+                    </ion-input>
+                </ion-col>
+
+                <ion-col size="3">
+                    <ion-input
+                        label="Unit"
+                        label-placement="stacked"
+                        fill="outline"
+                        required="true"
+                        [(ngModel)]="ingredient.unit">
+                    </ion-input>
+                </ion-col>
+
+                <ion-col size="1" class="delete-col">
+                    <ion-icon
+                        name="trash"
+                        class="delete-icon"
+                        (click)="removeIngredient(i)">
+                    </ion-icon>
+                </ion-col>
+            </ion-row>
+
+        }
+        <!-- Bouton Ajouter un ingrédient -->
+        <ion-row class="ingredient-edit-row add-ingredient-row">
+            <ion-col size="12" class="add-col">
+                <ion-chip class="add-ingredient-btn" color="medium" (click)="addIngredient()">
+                    <ion-icon name="add" class="add-icon"></ion-icon>
+                    <ion-label>Add ingredient</ion-label>
+                </ion-chip>
+            </ion-col>
+        </ion-row>
+
+        <ion-row class="ion-padding">
+
+        </ion-row>
+    }
 </ion-content>
