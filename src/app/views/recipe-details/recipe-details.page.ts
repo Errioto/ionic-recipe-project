@@ -14,12 +14,12 @@ import {RecipeRepository} from "../../repository/recipe-repository";
 import {Recipe} from "../../data/recipe";
 
 /* Import très long et relou des icônes de Ionic*/
-import { add, remove, options, time, timer, basket, receipt, image, close, camera } from 'ionicons/icons';
+import {add, remove, options, time, timer, basket, receipt, image, close, camera} from 'ionicons/icons';
 import {addIcons} from "ionicons";
 import {Ingredient} from "../../data/ingredient";
 
 // Import pour la caméra
-import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
+import {Camera, CameraResultType, CameraSource} from '@capacitor/camera';
 
 
 @Component({
@@ -31,8 +31,8 @@ import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
 })
 export class RecipeDetailsPage implements OnInit {
 
-    recipe : Recipe|undefined = undefined;
-    initialServingNumber : number = 1;
+    recipe: Recipe | undefined = undefined;
+    initialServingNumber: number = 1;
     showImagePopup = false;
 
 
@@ -40,7 +40,7 @@ export class RecipeDetailsPage implements OnInit {
     // Il est préférable d'utiliser la méthode inject() mais ce n'est pas ce que le cours demande...
     // eslint-disable-next-line @angular-eslint/prefer-inject
     constructor(private recipeRepository: RecipeRepository, private route: ActivatedRoute) {
-        addIcons({ add, remove, options, time, timer, basket, receipt, image, close, camera});
+        addIcons({add, remove, options, time, timer, basket, receipt, image, close, camera});
     }
 
     ngOnInit() {
@@ -67,8 +67,6 @@ export class RecipeDetailsPage implements OnInit {
         // Si un seul chiffre, on ajoute un "figureSpace" devant
         return value.length === 1 ? figureSpace + value : value;
     }
-
-
 
 
     // Cacher la barre de navigation lors du défilement
@@ -133,7 +131,5 @@ export class RecipeDetailsPage implements OnInit {
             console.log('User cancelled or error:', err);
         }
     }
-
-
 
 }

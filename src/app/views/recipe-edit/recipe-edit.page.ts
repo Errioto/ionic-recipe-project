@@ -1,6 +1,6 @@
-import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import {Component, OnInit} from '@angular/core';
+import {CommonModule} from '@angular/common';
+import {FormsModule} from '@angular/forms';
 import {
     IonBackButton,
     IonButtons, IonCheckbox, IonChip, IonCol,
@@ -14,37 +14,37 @@ import {RecipeRepository} from "../../repository/recipe-repository";
 import {ActivatedRoute} from "@angular/router";
 import {Recipe} from "../../data/recipe";
 
-import { add, remove, options, time, timer, basket, receipt, image, close, camera, trash } from 'ionicons/icons';
+import {add, remove, options, time, timer, basket, receipt, image, close, camera, trash} from 'ionicons/icons';
 import {addIcons} from "ionicons";
 
 @Component({
-  selector: 'app-recipe-edit',
-  templateUrl: './recipe-edit.page.html',
-  styleUrls: ['./recipe-edit.page.scss'],
-  standalone: true,
+    selector: 'app-recipe-edit',
+    templateUrl: './recipe-edit.page.html',
+    styleUrls: ['./recipe-edit.page.scss'],
+    standalone: true,
     imports: [IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule, IonBackButton, IonButtons, IonRow, IonInput, IonCol, IonButtons, IonIcon, IonLabel, IonChip, IonCheckbox]
 })
 export class RecipeEditPage implements OnInit {
 
-    recipe : Recipe|undefined = undefined;
+    recipe: Recipe | undefined = undefined;
     originalIngredientsOrder: any[] = [];
 
     // eslint-disable-next-line @angular-eslint/prefer-inject
-  constructor(private recipeRepository: RecipeRepository, private route: ActivatedRoute) {
-      addIcons({ add, remove, options, time, timer, basket, receipt, image, close, camera, trash});
-  }
+    constructor(private recipeRepository: RecipeRepository, private route: ActivatedRoute) {
+        addIcons({add, remove, options, time, timer, basket, receipt, image, close, camera, trash});
+    }
 
-  ngOnInit() {
-      console.log("Recipe Edit Page Loaded");
-      const name = this.route.snapshot.paramMap.get('name');
-      if (name != null) {
-          this.recipe = this.recipeRepository.getRecipeByName(name);
-      }
+    ngOnInit() {
+        console.log("Recipe Edit Page Loaded");
+        const name = this.route.snapshot.paramMap.get('name');
+        if (name != null) {
+            this.recipe = this.recipeRepository.getRecipeByName(name);
+        }
 
-      if (this.recipe) {
-          this.originalIngredientsOrder = [...this.recipe.ingredients];
-      }
-  }
+        if (this.recipe) {
+            this.originalIngredientsOrder = [...this.recipe.ingredients];
+        }
+    }
 
     // Cacher la barre de navigation lors du défilement
     hideHeader = false;
@@ -76,7 +76,7 @@ export class RecipeEditPage implements OnInit {
         // Mise à jour de la liste originale
         this.originalIngredientsOrder = [...this.recipe.ingredients];
 
-        // Si tri actif, on retrie immédiatement
+        // Si tri actif, on trie à nouveau immédiatement
         if (this.sortByName) {
             this.recipe.ingredients.sort((a, b) =>
                 a.name.localeCompare(b.name)
@@ -92,7 +92,7 @@ export class RecipeEditPage implements OnInit {
         if (!this.recipe) return;
 
         if (this.sortByName) {
-            // Ici je trie par le nom
+            // Ici, je trie par le nom
             this.recipe.ingredients.sort((a, b) =>
                 a.name.localeCompare(b.name)
             );
@@ -113,11 +113,5 @@ export class RecipeEditPage implements OnInit {
             Number(ing.quantity) <= 0
         );
     }
-
-
-
-
-
-
 
 }

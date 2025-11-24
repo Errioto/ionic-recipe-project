@@ -22,9 +22,9 @@ ion-header.header-hidden {
     transform: translateY(-120%);
 }
 
-/* si nécessaire, compense le contenu pour éviter un saut initial */
+
 ion-content {
-    --offset-top: 56px; /* ajuste suivant la hauteur de ton header */
+    --offset-top: 56px;
     padding-top: var(--offset-top);
 }
 
